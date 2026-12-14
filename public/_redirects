@@ -1,0 +1,3 @@
+# Netlify: proxy API calls (same-origin, avoids CORS in production), then SPA fallback.
+/api/*  https://hiring-dev.internal.kloudspot.com/api/:splat  200
+/*      /index.html  200

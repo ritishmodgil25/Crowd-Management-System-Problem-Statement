@@ -1,0 +1,128 @@
+{
+  "endpoint": "GET /api/sites",
+  "capturedAt": "2026-12-14T12:51:40.755Z",
+  "request": null,
+  "responseStatus": 200,
+  "response": [
+    {
+      "siteId": "8bd0d580-fdac-44a4-a6e4-367253099c4e",
+      "name": "Dubai Mall",
+      "city": "Dubai",
+      "country": "UAE",
+      "timezone": "Asia/Dubai",
+      "zones": [
+        {
+          "zoneId": "788ab32d-bc8f-4071-9dbc-0bf44ecdb6b1",
+          "name": "Dubai Mall HIGH Zone",
+          "securityLevel": "high"
+        },
+        {
+          "zoneId": "2201d536-2b05-4e47-a971-aba2129a3bbf",
+          "name": "Dubai Mall MEDIUM Zone",
+          "securityLevel": "medium"
+        },
+        {
+          "zoneId": "f100dd38-90f3-4e3e-a9f5-a3e40911c99c",
+          "name": "Dubai Mall LOW Zone",
+          "securityLevel": "low"
+        }
+      ]
+    },
+    {
+      "siteId": "d72e36d3-ca6c-4051-8b16-170d220d8df9",
+      "name": "San Francisco International Airport",
+      "city": "San Francisco",
+      "country": "USA",
+      "timezone": "America/Los_Angeles",
+      "zones": [
+        {
+          "zoneId": "d08ffcea-6a2b-4097-99f7-a136b5d61708",
+          "name": "San Francisco International Airport HIGH Zone",
+          "securityLevel": "high"
+        },
+        {
+          "zoneId": "935e619c-516f-43b8-9657-4f00db8e2f90",
+          "name": "San Francisco International Airport MEDIUM Zone",
+          "securityLevel": "medium"
+        },
+        {
+          "zoneId": "4cf11c50-acad-4d6f-a6b4-25ea46e85850",
+          "name": "San Francisco International Airport LOW Zone",
+          "securityLevel": "low"
+        }
+      ]
+    },
+    {
+      "siteId": "d29c089c-718d-4678-993b-dc264d3b06a2",
+      "name": "Phoenix Marketcity Bengaluru",
+      "city": "Bengaluru",
+      "country": "India",
+      "timezone": "Asia/Kolkata",
+      "zones": [
+        {
+          "zoneId": "7a7e849d-2de4-40df-9471-00e758964547",
+          "name": "Phoenix Marketcity Bengaluru HIGH Zone",
+          "securityLevel": "high"
+        },
+        {
+          "zoneId": "ee016dac-8686-41d5-9c85-75d9f64942ef",
+          "name": "Phoenix Marketcity Bengaluru MEDIUM Zone",
+          "securityLevel": "medium"
+        },
+        {
+          "zoneId": "9248713a-6c22-4074-85ee-f5f0bff0f888",
+          "name": "Phoenix Marketcity Bengaluru LOW Zone",
+          "securityLevel": "low"
+        }
+      ]
+    },
+    {
+      "siteId": "b0fa4e2a-2159-42e7-b97b-2a9d481158f6",
+      "name": "Tokyo Station",
+      "city": "Tokyo",
+      "country": "Japan",
+      "timezone": "Asia/Tokyo",
+      "zones": [
+        {
+          "zoneId": "ad39628e-56d0-4c24-8e1e-598efafce4fb",
+          "name": "Tokyo Station HIGH Zone",
+          "securityLevel": "high"
+        },
+        {
+          "zoneId": "b4ce3e73-bb5f-41c9-a4ee-5b325f71c602",
+          "name": "Tokyo Station MEDIUM Zone",
+          "securityLevel": "medium"
+        },
+        {
+          "zoneId": "7228fb65-5a15-4e99-bc00-892affe2c204",
+          "name": "Tokyo Station LOW Zone",
+          "securityLevel": "low"
+        }
+      ]
+    },
+    {
+      "siteId": "a25fcaa4-583a-481f-b45a-7c53f4b09245",
+      "name": "Marina Bay Sands",
+      "city": "Singapore",
+      "country": "Singapore",
+      "timezone": "Asia/Singapore",
+      "zones": [
+        {
+          "zoneId": "00f72b92-6a4f-4a62-b505-e45338be1d95",
+          "name": "Marina Bay Sands HIGH Zone",
+          "securityLevel": "high"
+        },
+        {
+          "zoneId": "0d758c5e-eb13-4169-92dd-f17941a16734",
+          "name": "Marina Bay Sands MEDIUM Zone",
+          "securityLevel": "medium"
+        },
+        {
+          "zoneId": "2bc4d33d-ecec-4014-b16e-74ff42f3b122",
+          "name": "Marina Bay Sands LOW Zone",
+          "securityLevel": "low"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "endpoint": "POST /api/auth/login",
+  "capturedAt": "2026-12-14T12:51:40.670Z",
+  "request": {
+    "email": "[REDACTED]",
+    "password": "[REDACTED]"
+  },
+  "responseStatus": 200,
+  "response": {
+    "token": "[REDACTED]"
+  }
+}

@@ -1,1 +1,53 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-700.css';
 @import 'tailwindcss';
+
+/* Colours sampled from the design screenshots in docs/design/. `static` keeps every
+   variable available to SVG attributes (charts), not only the ones used as classes. */
+@theme static {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #009490;
+  --color-primary-dark: #007d7a;
+  --color-brand-deep: #154a4a;
+  --color-brand-slate: #1e393a;
+
+  --color-page: #f7f8fa;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-card-border: #e7ecea;
+  --color-table-head: #e8e8e8;
+  --color-row-border: #e9e9e9;
+
+  --color-male: #7fb2b1;
+  --color-female: #b5e0df;
+  --color-line: #76aead;
+  --color-up: #2dc487;
+  --color-down: #b42018;
+  --color-live: #b42018;
+  --color-lang: #47b2b0;
+
+  --color-side-top: #232f30;
+  --color-side-upper: #184444;
+  --color-side-mid: #0f5554;
+  --color-side-lower: #1c4a4a;
+  --color-side-bottom: #27292a;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+.card {
+  border: 1px solid var(--color-card-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Edge and IE add their own reveal button to password fields; the form has its own toggle. */
+input::-ms-reveal {
+  display: none;
+}

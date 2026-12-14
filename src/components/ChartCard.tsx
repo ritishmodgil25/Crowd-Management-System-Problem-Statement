@@ -3,40 +3,51 @@ import type { QueryStatus } from './StatCard'
 
 interface ChartCardProps {
   title: string
-  subtitle?: string
   status: QueryStatus
   isEmpty?: boolean
   onRetry?: () => void
+  /** Dot legend shown at the top right. */
+  legend?: ReadonlyArray<{ label: string; color: string }>
+  bodyClassName?: string
   children: ReactNode
 }
 
 export default function ChartCard({
   title,
-  subtitle,
   status,
   isEmpty,
   onRetry,
+  legend,
+  bodyClassName = 'h-[350px]',
   children,
 }: ChartCardProps) {
   return (
-    <section
-      aria-label={title}
-      className="flex flex-col rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
-    >
-      <header className="mb-4">
-        <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-        {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+    <section aria-label={title} className="card flex min-w-0 flex-col p-5">
+      <header className="mb-3 flex flex-wrap items-start justify-between gap-2">
+        <h3 className="text-lg font-medium">{title}</h3>
+        {legend && (
+          <ul className="flex gap-4 text-base text-muted">
+            {legend.map((item) => (
+              <li key={item.label} className="flex items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ background: item.color }}
+                />
+                {item.label}
+              </li>
+            ))}
+          </ul>
+        )}
       </header>
 
-      <div className="relative h-72">
+      <div className={`relative ${bodyClassName}`}>
         {status === 'loading' && (
-          <div className="flex h-full items-center justify-center text-sm text-slate-400">
-            Loading…
-          </div>
+          <div className="flex h-full items-center justify-center text-sm text-muted">Loading…</div>
         )}
 
         {status === 'error' && (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-red-700">
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-down">
             <span>Couldn't load this chart.</span>
             {onRetry && (
               <button type="button" onClick={onRetry} className="underline">
@@ -47,7 +58,7 @@ export default function ChartCard({
         )}
 
         {status === 'ready' && isEmpty && (
-          <div className="flex h-full items-center justify-center text-center text-sm text-slate-500">
+          <div className="flex h-full items-center justify-center text-center text-sm text-muted">
             No data in this range. Try a longer range.
           </div>
         )}

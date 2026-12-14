@@ -13,6 +13,7 @@
     "probe": "node scripts/probe-api.mjs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@tanstack/react-query": "^5.108.7",
     "axios": "^1.22.0",
     "date-fns": "^4.4.0",

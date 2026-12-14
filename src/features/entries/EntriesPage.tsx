@@ -29,51 +29,31 @@ export default function EntriesPage() {
   const isError = query.isError
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-xl font-semibold">Crowd entries</h2>
-          {site && (
-            <p className="mt-1 text-sm text-slate-500">
-              {site.name} · {site.timezone}
-            </p>
-          )}
-        </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <RangeSelect value={range} onChange={setRange} />
-          <label className="flex items-center gap-2 text-sm text-slate-600">
-            <span>Rows</span>
-            <select
-              value={pageSize}
-              onChange={(e) => setPageSize(Number(e.target.value) as PageSize)}
-              className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-300"
-            >
-              {PAGE_SIZES.map((size) => (
-                <option key={size} value={size}>
-                  {size}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2
+          className="text-2xl font-medium"
+          title={site ? `${site.name} · ${site.timezone}` : undefined}
+        >
+          Crowd Entries
+        </h2>
+        <RangeSelect value={range} onChange={setRange} />
       </div>
 
-      {query.isFetching && !isLoading && (
-        <p className="text-sm text-slate-500">Loading page {page}…</p>
-      )}
+      <p className="h-6 text-sm text-muted" aria-live="polite">
+        {query.isFetching && !isLoading ? `Loading page ${page}…` : ''}
+        {query.isPlaceholderData ? ' Updating…' : ''}
+      </p>
 
-      <section
-        aria-label="Visit records"
-        className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200"
-      >
+      <section aria-label="Visit records" className="card overflow-hidden">
         {isLoading && (
-          <p className="p-8 text-center text-sm text-slate-500">
+          <p className="p-8 text-center text-sm text-muted">
             Fetching visits from the server. This can take 10 to 30 seconds.
           </p>
         )}
 
         {isError && (
-          <div className="flex flex-col items-center gap-2 p-8 text-sm text-red-700">
+          <div className="flex flex-col items-center gap-2 p-8 text-sm text-down">
             <span>Couldn't load visit records.</span>
             <button type="button" onClick={() => query.refetch()} className="underline">
               Retry
@@ -82,7 +62,7 @@ export default function EntriesPage() {
         )}
 
         {!isLoading && !isError && pastLastPage && (
-          <div className="flex flex-col items-center gap-2 p-8 text-sm text-slate-600">
+          <div className="flex flex-col items-center gap-2 p-8 text-sm text-muted">
             <span>
               Page {formatCount(page)} is past the end. There are {formatCount(totalPages)} pages.
             </span>
@@ -93,33 +73,42 @@ export default function EntriesPage() {
         )}
 
         {!isLoading && !isError && !pastLastPage && records.length === 0 && (
-          <p className="p-8 text-center text-sm text-slate-500">
+          <p className="p-8 text-center text-sm text-muted">
             No visits in this range. Try a longer range.
           </p>
         )}
 
         {!isLoading && !isError && !pastLastPage && records.length > 0 && (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 text-sm text-slate-600">
-              <span>
-                Showing {formatCount(firstShown)}–{formatCount(lastShown)} of{' '}
-                {formatCount(totalRecords)} visits
-              </span>
-              {query.isPlaceholderData && <span className="text-slate-400">Updating…</span>}
-            </div>
-            <EntriesTable records={records} dimmed={query.isPlaceholderData} />
-          </>
+          <EntriesTable records={records} dimmed={query.isPlaceholderData} />
         )}
       </section>
 
-      {!isLoading && !isError && totalPages > 1 && (
-        <div className="flex justify-end">
+      {!isLoading && !isError && (
+        <div className="mt-5 grid items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
+          <span className="text-sm text-muted max-md:text-center">
+            {firstShown > 0 &&
+              `Showing ${formatCount(firstShown)}–${formatCount(lastShown)} of ${formatCount(totalRecords)} visits`}
+          </span>
           <Pagination
             page={page}
             totalPages={totalPages}
             onPageChange={setPage}
             disabled={query.isFetching}
           />
+          <label className="flex items-center justify-end gap-2 text-sm text-muted max-md:justify-center md:col-start-3">
+            <span>Rows</span>
+            <select
+              value={pageSize}
+              onChange={(e) => setPageSize(Number(e.target.value) as PageSize)}
+              className="rounded border border-neutral-300 bg-white px-2 py-1 text-sm text-ink focus:ring-2 focus:ring-primary/40 focus:outline-none"
+            >
+              {PAGE_SIZES.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       )}
     </div>

@@ -1,5 +1,11 @@
 import type { EntryExitRecord } from '../../types/api'
-import { formatGender, formatLocalDateTime, formatMinutes } from '../../lib/format'
+import {
+  formatDwellClock,
+  formatGender,
+  formatLocalDateTime,
+  formatTimeOfDay,
+  initials,
+} from '../../lib/format'
 
 interface EntriesTableProps {
   records: EntryExitRecord[]
@@ -7,56 +13,77 @@ interface EntriesTableProps {
   dimmed?: boolean
 }
 
-const HEAD = 'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500'
-const CELL = 'px-4 py-3 text-sm text-slate-700 whitespace-nowrap'
+const HEAD = 'px-7 py-6 text-left text-base font-semibold text-ink'
+const CELL = 'px-7 py-[14px] text-base text-muted whitespace-nowrap'
+
+/** "--" for a value that was never recorded, with the reason on hover and for screen readers. */
+function Missing() {
+  return (
+    <span title="No exit recorded">
+      <span aria-hidden="true">--</span>
+      <span className="sr-only">No exit recorded</span>
+    </span>
+  )
+}
 
 export default function EntriesTable({ records, dimmed }: EntriesTableProps) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table
-        className={`min-w-full divide-y divide-slate-200 transition-opacity ${dimmed ? 'opacity-50' : ''}`}
+        className={`w-full min-w-[860px] table-fixed transition-opacity ${dimmed ? 'opacity-50' : ''}`}
       >
         <caption className="sr-only">Visitor entries and exits, one row per visit</caption>
-        <thead className="bg-slate-50">
+        <thead className="bg-table-head">
           <tr>
-            <th scope="col" className={HEAD}>
-              Visitor
+            <th scope="col" className={`${HEAD} w-[26%]`}>
+              Name
+            </th>
+            <th scope="col" className={`${HEAD} w-[14%]`}>
+              Sex
             </th>
             <th scope="col" className={HEAD}>
-              Gender
+              Entry
             </th>
             <th scope="col" className={HEAD}>
-              Zone
+              Exit
             </th>
             <th scope="col" className={HEAD}>
-              Entry time
-            </th>
-            <th scope="col" className={HEAD}>
-              Exit time
-            </th>
-            <th scope="col" className={HEAD}>
-              Dwell time
+              Dwell Time
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 bg-white">
+        <tbody>
           {records.map((r, i) => (
-            <tr key={`${r.personId}-${r.entryUtc}-${i}`} className="hover:bg-slate-50">
-              <td className={`${CELL} font-medium text-slate-900`}>{r.personName}</td>
+            <tr
+              key={`${r.personId}-${r.entryUtc}-${i}`}
+              className="border-t border-row-border bg-white hover:bg-neutral-50"
+            >
+              <td className={CELL}>
+                <span className="flex items-center gap-2.5" title={`Zone: ${r.zoneName}`}>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-female text-xs font-semibold text-brand-deep"
+                  >
+                    {initials(r.personName)}
+                  </span>
+                  <span className="truncate">{r.personName}</span>
+                </span>
+              </td>
               <td className={CELL}>{formatGender(r.gender)}</td>
-              <td className={CELL}>{r.zoneName}</td>
-              <td className={CELL}>{formatLocalDateTime(r.entryLocal)}</td>
+              <td className={CELL} title={formatLocalDateTime(r.entryLocal)}>
+                {formatTimeOfDay(r.entryLocal)}
+              </td>
               <td className={CELL}>
                 {r.exitUtc === null ? (
-                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">
-                    No exit recorded
-                  </span>
+                  <Missing />
                 ) : (
-                  formatLocalDateTime(r.exitLocal)
+                  <span title={formatLocalDateTime(r.exitLocal)}>
+                    {formatTimeOfDay(r.exitLocal)}
+                  </span>
                 )}
               </td>
               <td className={CELL}>
-                {r.dwellMinutes === null ? '—' : formatMinutes(r.dwellMinutes)}
+                {r.dwellMinutes === null ? <Missing /> : formatDwellClock(r.dwellMinutes)}
               </td>
             </tr>
           ))}

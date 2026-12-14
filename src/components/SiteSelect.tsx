@@ -1,4 +1,5 @@
 import { useSelectedSite } from '../hooks/useSelectedSite'
+import { ChevronDownIcon, PinIcon } from './icons'
 
 /** Site picker for the header. Every analytics page reads the site from the URL. */
 export default function SiteSelect() {
@@ -9,13 +10,14 @@ export default function SiteSelect() {
   }
 
   return (
-    <label className="flex items-center gap-2 text-sm text-slate-600">
-      <span>Site</span>
+    <label className="relative flex min-w-0 items-center">
+      <span className="sr-only">Site</span>
+      <PinIcon className="pointer-events-none absolute left-3 h-5 w-5" />
       <select
         value={site?.siteId ?? ''}
         onChange={(e) => setSiteId(e.target.value)}
         disabled={sitesQuery.isPending || sites.length === 0}
-        className="min-w-64 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-300 disabled:opacity-60"
+        className="h-11 w-full max-w-72 min-w-0 appearance-none truncate rounded-lg border border-neutral-300 bg-white pr-10 pl-10 text-lg text-ink focus:ring-2 focus:ring-primary/40 focus:outline-none disabled:opacity-60"
       >
         {sitesQuery.isPending && <option value="">Loading…</option>}
         {sites.map((s) => (
@@ -24,6 +26,7 @@ export default function SiteSelect() {
           </option>
         ))}
       </select>
+      <ChevronDownIcon className="pointer-events-none absolute right-3 h-5 w-5" />
     </label>
   )
 }

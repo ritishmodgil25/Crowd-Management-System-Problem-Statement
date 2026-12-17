@@ -156,7 +156,7 @@ const siteId =
   'SITE-AE-DXB-001'
 console.log(`  using siteId=${siteId} (${siteList.length} site(s) returned)`)
 
-// 3. Analytics. The window ends at now (UTC epoch millis) and goes back PROBE_WINDOW_HOURS.
+// 3. Analytics. The window ends at now (UTC epoch millis) and goes back PROBE_WINDOW_DAYS.
 const toUtc = Date.now()
 const fromUtc = toUtc - WINDOW_MS
 const range = { siteId, fromUtc, toUtc }

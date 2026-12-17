@@ -17,8 +17,7 @@ All analytics endpoints are `POST` with a JSON body. Times are **UTC epoch milli
 - The spec marks `/api/sites` and `/api/health/secure` as requiring the bearer token.
   It does **not** mark the analytics endpoints as secured, but send the header anyway.
   I did not test whether they reject calls without it.
-- Store the token in memory or `sessionStorage`. Never log it. Do not write it to `localStorage`
-  without a deliberate decision in step 2.
+- The app stores the token in `sessionStorage`, never in `localStorage`, and never logs it.
 
 ## Endpoints
 
@@ -120,7 +119,7 @@ Response:
   shows "Live" when connected. Verified in the browser, including reconnection after a second sign-in.
 - CORS on the Socket.IO polling endpoint is `Access-Control-Allow-Origin: *`.
 
-Suggested client (step 2):
+Client setup:
 
 ```ts
 import { io } from 'socket.io-client'

@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
     server: {
       // Dev-only proxy: browser calls go to /api on localhost and are forwarded
       // to the backend, which sidesteps CORS. Production builds need the
-      // hosting provider's rewrite (see vercel.json / netlify.toml).
+      // hosting provider's rewrite (see vercel.json / public/_redirects).
       proxy: apiBase
         ? {
             '/api': {

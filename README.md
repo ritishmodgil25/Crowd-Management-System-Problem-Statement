@@ -5,7 +5,7 @@ signing in you pick a site and see its occupancy, today's footfall and average d
 with the same time yesterday, occupancy and demographics charts, and a paginated log of visits. The
 selected site and range live in the URL, so a view survives a refresh and can be shared.
 
-**Live demo:** <DEPLOY_URL>
+**Live demo:** https://crowd-management-system-demo.netlify.app/
 
 To sign in, use the test accounts provided in the assessment email.
 

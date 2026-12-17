@@ -66,13 +66,18 @@ In run B the HTML itself arrived about 10 s late. The cause was not identified.
 
 ## Bundle size
 
+The timings above were taken when the JavaScript was a single 873 kB bundle. It is now split into
+vendor chunks, which are still all loaded up front.
+
 | Asset                           |      Size |   Gzipped |
 | ------------------------------- | --------: | --------: |
-| JavaScript (one bundle)         | 873.04 kB | 262.85 kB |
-| CSS                             |   29.2 kB |    6.5 kB |
+| JavaScript, app                 | 173.88 kB |  56.44 kB |
+| JavaScript, React and router    | 257.75 kB |  81.87 kB |
+| JavaScript, charts              | 440.03 kB | 124.29 kB |
+| CSS                             |   28.2 kB |    6.4 kB |
 | Login background (sign-in only) |    573 kB |         - |
 
-The charts are not code-split, so the chart library is downloaded before anything is drawn.
+The charts are not lazy-loaded, so the chart library is downloaded before anything is drawn.
 
 ## Possible improvements
 

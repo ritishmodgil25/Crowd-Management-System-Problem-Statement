@@ -9,6 +9,23 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rolldownOptions: {
+        output: {
+          // Keeps each chunk under Vite's 500 kB warning threshold.
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react',
+                test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+                priority: 2,
+              },
+              { name: 'charts', test: /node_modules[\\/]recharts[\\/]/, priority: 1 },
+            ],
+          },
+        },
+      },
+    },
     server: {
       // Dev-only proxy: browser calls go to /api on localhost and are forwarded
       // to the backend, which sidesteps CORS. Production builds need the

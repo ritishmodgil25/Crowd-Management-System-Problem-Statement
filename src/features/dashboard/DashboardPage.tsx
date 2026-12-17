@@ -3,6 +3,7 @@ import ChartCard from '../../components/ChartCard'
 import RangeSelect from '../../components/RangeSelect'
 import Stat, { type QueryStatus } from '../../components/StatCard'
 import { describeDelta, formatCount, formatDwellDuration } from '../../lib/format'
+import { RANGE_OPTIONS } from '../../lib/timeRanges'
 import { useRangeParam } from '../../hooks/useRangeParam'
 import { useSelectedSite } from '../../hooks/useSelectedSite'
 import { useDashboardData } from './useDashboardData'
@@ -46,6 +47,9 @@ export default function DashboardPage() {
   const demographicsBuckets = d.demographics.data?.buckets ?? []
   const demographicsEmpty = demographicsBuckets.every((b) => b.male === 0 && b.female === 0)
   const hourly = range === 'last24h'
+  // Zeros in the cards are real when nothing was recorded today; say so rather than leave a doubt.
+  const noVisitsToday = d.todayFootfall.data === 0 && d.todayDwell.data?.dwellRecords === 0
+  const rangeName = RANGE_OPTIONS.find((o) => o.value === range)?.label.toLowerCase()
 
   const anyLoading = [
     d.todayFootfall,
@@ -74,7 +78,16 @@ export default function DashboardPage() {
         </p>
       )}
 
-      <h3 className="mt-7 mb-4 text-[22px] font-medium">Occupancy</h3>
+      {/* The note shares the heading's line, so it does not push the chart down. */}
+      <div className="mt-7 mb-4 flex flex-wrap items-baseline gap-x-4">
+        <h3 className="text-[22px] font-medium">Occupancy</h3>
+        {noVisitsToday && (
+          <p className="text-sm text-muted">
+            No visits recorded today.
+            {d.occupancy.data && !occupancyEmpty && ` The charts show the ${rangeName}.`}
+          </p>
+        )}
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="card flex flex-col gap-6 p-5 sm:flex-row sm:gap-0 sm:divide-x sm:divide-card-border">
@@ -134,6 +147,8 @@ export default function DashboardPage() {
           status={statusOf(d.occupancy)}
           isEmpty={occupancyEmpty}
           onRetry={() => d.occupancy.refetch()}
+          // Shrinks on short desktop screens so the whole card fits without scrolling.
+          bodyClassName="h-[350px] lg:h-[clamp(240px,calc(100vh-520px),350px)]"
         >
           <OccupancyChart
             buckets={occupancyBuckets}

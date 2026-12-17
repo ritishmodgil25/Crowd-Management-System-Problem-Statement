@@ -126,7 +126,7 @@ export const FemalePersonIcon = (p: IconProps) => (
 )
 
 /** Placeholder wordmark: a simple drawn mark plus the name as text, not a copied logo file. */
-export function Wordmark({ collapsed = false }: { collapsed?: boolean }) {
+export function Wordmark() {
   return (
     <span className="flex items-center gap-2 text-white">
       <svg viewBox="0 0 32 40" width="30" height="38" aria-hidden="true">
@@ -143,8 +143,7 @@ export function Wordmark({ collapsed = false }: { collapsed?: boolean }) {
         />
         <circle cx="11.5" cy="21.5" r="2.2" fill="var(--color-brand-deep)" />
       </svg>
-      {!collapsed && <span className="text-2xl font-bold tracking-tight">kloudspot</span>}
-      {collapsed && <span className="sr-only">kloudspot</span>}
+      <span className="text-2xl font-bold tracking-tight">kloudspot</span>
     </span>
   )
 }

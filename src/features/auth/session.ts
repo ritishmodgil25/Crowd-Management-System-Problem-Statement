@@ -37,7 +37,7 @@ export function decodeTokenClaims(token: string): TokenClaims | null {
   }
 }
 
-export function isTokenExpired(claims: TokenClaims, nowMs = Date.now()): boolean {
+function isTokenExpired(claims: TokenClaims, nowMs = Date.now()): boolean {
   return typeof claims.exp === 'number' && claims.exp * 1000 <= nowMs
 }
 

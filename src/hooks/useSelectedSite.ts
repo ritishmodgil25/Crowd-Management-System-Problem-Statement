@@ -6,7 +6,7 @@ import type { Site } from '../types/api'
 const SITES_KEY = ['sites'] as const
 
 /** Site list, shared by every component that calls this hook (React Query dedupes it). */
-export function useSites() {
+function useSites() {
   return useQuery({
     queryKey: SITES_KEY,
     queryFn: fetchSites,

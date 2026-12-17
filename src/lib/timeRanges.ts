@@ -68,7 +68,7 @@ function tzOffsetMs(timeZone: string, utcMs: number): number {
 }
 
 /** UTC instant at which the local calendar day containing `utcMs` starts. */
-export function localMidnightUtc(timeZone: string, utcMs: number): number {
+function localMidnightUtc(timeZone: string, utcMs: number): number {
   const p = localParts(timeZone, utcMs)
   const guess = Date.UTC(p.year, p.month - 1, p.day)
   // Two passes so a DST transition near midnight still lands on the right instant.

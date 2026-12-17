@@ -137,9 +137,3 @@ export interface EntryExitResponse {
   totalPages: number
   records: EntryExitRecord[]
 }
-
-// ---------- Errors ----------
-
-export interface ApiErrorBody {
-  error: string
-}

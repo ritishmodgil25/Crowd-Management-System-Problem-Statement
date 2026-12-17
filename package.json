@@ -1,7 +1,8 @@
 {
-  "name": "crowd-management-system---problem-statement",
+  "name": "crowd-management-system",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Dashboard for occupancy, footfall, dwell time and visitor demographics across sites.",
   "type": "module",
   "scripts": {
     "dev": "vite",

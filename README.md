@@ -1,33 +1,31 @@
 # Crowd Management System
 
-Single-page dashboard for the Crowd Management take-home, built with React, TypeScript and Vite.
+A dashboard for keeping an eye on how busy a venue is, built for a take-home assessment. After
+signing in you pick a site and see its occupancy, today's footfall and average dwell time compared
+with the same time yesterday, occupancy and demographics charts, and a paginated log of visits. The
+selected site and range live in the URL, so a view survives a refresh and can be shared.
 
-## What it does
+**Live demo:** <DEPLOY_URL>
 
-- **Sign in** with a JWT session. All other pages require it.
-- **Overview:** live occupancy, today's footfall and average dwell time (each compared with the same
-  time yesterday), an occupancy chart and a demographics breakdown.
-- **Crowd Entries:** server-side paginated table of visits.
-- **Site and range selectors**, kept in the URL so a view survives a refresh and can be shared.
-- A Socket.IO connection with a status badge.
+To sign in, use the test accounts provided in the assessment email.
 
-## Known limitations
+## Screenshots
 
-- **Loading is slow.** The demo API takes 10 seconds or more per analytics call, so the dashboard
-  misses the 2 to 5 second target. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
-- **No live updates.** The socket connects, but no card or chart updates from it. The API
-  documentation does not name the events, no events arrived while listening, and the test account
-  is not allowed to start the simulator (HTTP 403). "Live" on the badge means connected.
-- **Today's figures are usually zero**, because the demo server has no current data. The history
-  shown ends around the end of October 2026, so the default 60 day view will be empty from about the
-  end of December 2026 unless new data is added.
-- **Live Occupancy** is the latest hourly average from history, not a live count.
-- **A slow load can restart** if it crosses a 5 minute boundary.
-- **Footfall comparison** can briefly read "No data for yesterday" while yesterday's figure loads,
-  and keeps reading that if the request fails.
-- The entries table shows times without dates; hover a time to see the date.
-- The language switch and notification bell are visual only.
-- There are no automated tests in the repository.
+I haven't added screenshots of the running app yet. The designs I built it from are in
+[docs/design](docs/design): [login](docs/design/login.png),
+[overview](docs/design/overview-top.png), [demographics](docs/design/overview-demographics.png) and
+[crowd entries](docs/design/crowd-entries.png).
+
+## Tech stack
+
+- **React 19 + TypeScript**: components for the UI, and types to catch mismatches with the API early.
+- **Vite**: fast dev server, a simple static build and a built-in proxy for `/api`.
+- **Tailwind CSS 4**: quick to match the designs without maintaining a separate stylesheet.
+- **TanStack Query**: caching, loading and error states, and retries for slow API calls.
+- **React Router**: protected routes, plus URL state for site, range and page.
+- **axios**: one place to attach the token and to handle a 401.
+- **Recharts**: the area and donut charts in the designs, as React components.
+- **Socket.IO client**: the backend's live channel is Socket.IO.
 
 ## Setup
 
@@ -56,19 +54,63 @@ CMS_TEST_EMAIL=... CMS_TEST_PASSWORD=... npm run probe
 
 Optional: `PROBE_WINDOW_DAYS` (default 60) and `PROBE_SITE_ID` (default: first site from `/api/sites`).
 
-## Project layout
+## Folder structure
 
-| Path             | Contents                                   |
-| ---------------- | ------------------------------------------ |
-| `src/api`        | axios client and endpoint functions        |
-| `src/features`   | auth, dashboard, entries, live connection  |
-| `src/components` | layout and shared UI                       |
-| `src/hooks`      | URL state and auth hooks                   |
-| `src/lib`        | time windows, formatting, pagination       |
-| `docs`           | API notes, sample responses, design images |
+```
+src/
+  api/         axios client and endpoint functions
+  components/  layout and shared UI
+  features/
+    auth/      login, session handling, route guard
+    dashboard/ overview page and charts
+    entries/   visit log
+    live/      Socket.IO connection
+  hooks/       URL state and auth hooks
+  lib/         time windows, formatting, pagination
+  types/       API types
+docs/          API notes, performance notes, sample responses, designs
+scripts/       API probe
+public/        favicon, Netlify redirects
+```
 
-The API contract, including where it differs from the Swagger file, is in
-[docs/API_NOTES.md](docs/API_NOTES.md).
+[docs/API_NOTES.md](docs/API_NOTES.md) has the API contract, including where it differs from the
+Swagger file.
+
+## Key decisions
+
+- **Auth is in `sessionStorage`.** A refresh keeps you signed in, but closing the tab doesn't leave a
+  token behind, which I preferred to `localStorage`.
+- **TanStack Query owns all server data.** The analytics calls are slow and independent, so each card
+  and chart loads, fails and retries on its own, and there's no separate global store.
+- **Socket.IO for live updates.** It's what the backend speaks. The app connects with the JWT and
+  shows the connection status; subscribing to events is waiting on the event names (see below).
+
+## Known limitations
+
+- **Analytics calls are slow**, usually 4 to 30 seconds each and over a minute when the server is
+  struggling. Measurements are in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- **The test data is 30 to 120 days old.** Today's figures are usually zero, the default view is the
+  last 60 days, and that view will empty out as the data ages. "Live Occupancy" is the latest hourly
+  average from history.
+- **Nothing updates live yet.** The API docs don't name the socket events, and simulator access
+  returned 403 for the test account, so I couldn't generate events to check. "Live" on the badge only
+  means connected.
+- **Exit time can be null**, and so can dwell time. The entries table shows `--` for both.
+- The entries table shows times without dates; hover a time to see the date.
+- A slow load can restart if it crosses a 5 minute boundary.
+- The footfall comparison reads "No data for yesterday" while yesterday's figure is loading or if
+  that request fails.
+- The language switch and notification bell are visual only.
+- There are no automated tests.
+
+## Next steps
+
+- Get the socket event names (or an account that can start the simulator) and wire live occupancy
+  and alerts into the dashboard.
+- Keep the query time window fixed until the site or range changes, so a slow load can't restart.
+- Cancel superseded requests when the site or range changes.
+- Lazy-load the charts so the page shell doesn't wait for the chart library.
+- Add tests, starting with the timezone and date-window logic.
 
 ## Security
 
